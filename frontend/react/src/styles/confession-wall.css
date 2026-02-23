@@ -1,0 +1,564 @@
+/* confession-wall.css – Dark Wireframe Theme */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #121212;
+  --sidebar-bg: #1E1E1E;
+  /* Slightly lighter than main bg */
+  --card-bg: #1E1E1E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --accent-color: #007BFF;
+  /* Blue from "Post Secret" button */
+  --accent-hover: #0056b3;
+  --border-color: #2C2C2C;
+  --danger-color: #FF4D4D;
+  --success-color: #4CAF50;
+
+  /* Vibe Colors */
+  --vibe-crush: #FF4081;
+  --vibe-study: #00E676;
+  /* Greenish/Teal */
+  --vibe-funny: #FFEA00;
+  /* Yellow */
+  --vibe-secret: #FF9100;
+  /* Orange */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* Layout */
+/* Layout */
+.app-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr 300px;
+  /* Adjusted Sidebar Widths */
+  gap: 30px;
+  width: 100%;
+  max-width: 100%;
+  /* Spanning full window */
+  margin: 0;
+  padding: 20px;
+  height: 100vh;
+  overflow: hidden;
+  /* Prevent full page scroll, handle in columns */
+}
+
+/* Common Sidebar Styles */
+.left-sidebar,
+.right-sidebar {
+  padding: 20px 0;
+  /* Vertical padding */
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Left Sidebar */
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 0 10px;
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--accent-color), #00C6FF);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: white;
+}
+
+.logo-text {
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.logo-sub {
+  font-size: 10px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background-color: rgba(0, 123, 255, 0.1);
+  color: var(--accent-color);
+  /* Highlight text */
+}
+
+.nav-item.active {
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+}
+
+
+/* Write Secret Button (Sidebar) */
+.cta-button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+  /* Push to bottom of its container if needed, or leave usually */
+  margin-bottom: 20px;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.cta-button:hover {
+  background-color: var(--accent-hover);
+}
+
+
+/* Feed Area */
+.feed-container {
+  overflow-y: auto;
+  padding-right: 10px;
+  /* Space for scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.feed-header {
+  margin-bottom: 30px;
+}
+
+.welcome-msg {
+  color: var(--success-color);
+  /* Green dot color usually, using it for text accent or keep subtle */
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--success-color);
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.feed-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Tabs */
+.feed-tabs {
+  display: flex;
+  gap: 30px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding-bottom: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-weight: 500;
+  position: relative;
+}
+
+.tab.active {
+  color: var(--accent-color);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+/* Confession Card - New Style */
+.confession-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+.active-badge {
+  font-size: 12px;
+  background: rgba(76, 175, 80, 0.1);
+  /* transparent green */
+  color: var(--success-color);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.card-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Right Sidebar */
+.search-bar {
+  background-color: var(--card-bg);
+  /* Darker input */
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 10px 16px;
+  color: white;
+  width: 100%;
+  margin-bottom: 30px;
+  font-family: inherit;
+}
+
+.search-bar::placeholder {
+  color: #555;
+}
+
+.widget-box {
+  background-color: var(--card-bg);
+  /* Or transparent border only */
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.widget-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Rules List */
+.rules-list li {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border-color);
+}
+
+/* Trending Tags styled as pills */
+.trend-tag {
+  display: inline-block;
+  background-color: #2C2C2C;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+/* Mood Bars */
+.mood-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.mood-progress {
+  flex: 1;
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  margin: 0 12px;
+  overflow: hidden;
+}
+
+.mood-fill {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.mood-fill.stressed {
+  background-color: var(--accent-color);
+}
+
+/* Using blue for stressed based on wireframe? Or Keep red? sticking to UI vibe */
+.mood-fill.happy {
+  background-color: var(--success-color);
+}
+
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background-color: #1A1A1A;
+  width: 600px;
+  max-width: 90%;
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.close-modal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.modal-header h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.edit-section {
+  margin-top: 16px;
+  border-top: 1px solid #2a2a4a;
+  padding-top: 16px;
+  background: #1a1a2e;
+  /* Ensure background consistency */
+  border-radius: 0 0 16px 16px;
+}
+
+.edit-textarea {
+  width: 100%;
+  padding: 12px;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 16px;
+  color: #e0e0ff;
+  margin-bottom: 12px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 100px;
+  /* Ensure enough height */
+  font-size: 14px;
+}
+
+.edit-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0f0f1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 30px;
+  color: #e0e0ff;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.save-btn,
+.cancel-btn {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin-right: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.save-btn {
+  background: linear-gradient(45deg, #a688ff, #ff88cc);
+  /* Match theme */
+  color: #0f0f1a;
+}
+
+.save-btn:hover {
+  box-shadow: 0 0 10px #a688ff;
+}
+
+.cancel-btn {
+  background: #2a2a4a;
+  color: #b0b0ff;
+}
+
+.cancel-btn:hover {
+  background: #3a3a5a;
+}
+
+.modal-header p {
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+}
+
+.modal-textarea {
+  width: 100%;
+  background-color: #222;
+  border: 1px solid #333;
+  border-radius: 12px;
+  color: white;
+  padding: 20px;
+  font-family: inherit;
+  font-size: 16px;
+  resize: none;
+  min-height: 150px;
+  margin-bottom: 30px;
+}
+
+.modal-textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.vibe-section {
+  margin-bottom: 30px;
+}
+
+.vibe-title {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.vibe-options {
+  display: flex;
+  gap: 12px;
+}
+
+.vibe-chip {
+  background: #222;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  border: 1px solid #333;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.vibe-chip.active {
+  background: #333;
+  border-color: var(--accent-color);
+  /* Or specific color */
+  color: white;
+}
+
+/* Vibe specific colors when active */
+.vibe-chip.active[data-vibe="crush"] {
+  border-color: var(--vibe-crush);
+  color: var(--vibe-crush);
+}
+
+.vibe-chip.active[data-vibe="study"] {
+  border-color: var(--vibe-study);
+  color: var(--vibe-study);
+}
+
+.vibe-chip.active[data-vibe="funny"] {
+  border-color: var(--vibe-funny);
+  color: var(--vibe-funny);
+}
+
+.vibe-chip.active[data-vibe="secret"] {
+  border-color: var(--vibe-secret);
+  color: var(--vibe-secret);
+}
+
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+.anon-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
